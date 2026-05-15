@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Cuaca Jakarta</title>
+    <style>
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    padding: 20px;
+}
+h1{
+    text-align: center;
+    color: #333;
+}
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+}
+th, td{
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+th{
+    background-color: #3498db;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+    </style>
+</head>
+<body>
+  <h1>Prakiraan Cuaca Jakarta</h1>  
+<table>
+    <thead>
+        <tr>
+            <th>Waktu</th>
+            <th>Suhu (°C) </th>
+        </tr>
+    </thead>
+    <tbody id="data-cuaca">
+    </tbody>
+</table>
+<script>
+    const apiURL =
+    "https://api.open-meteo.com/v1/forecast?latitude=-6.2&longitude=106.8&hourly=temperature_2m";
+    fetch(apiURL)
+    .then(response =>response.json())
+    .then(data => {
+
+        const waktu = data.hourly.time;
+        const suhu = data.hourly.temperature_2m;
+
+        const tabel = document.getElementById("data-cuaca");
+        for(let i = 0; i< waktu.length; i++){
+
+            const row =`
+            <tr>
+            <td>${waktu[i]}</td>
+            <td>${suhu[i]} °C</td>
+            </tr>
+            `;
+            tabel.innerHTML += row;
+        }
+    
+    })
+    .catch(error => {
+console.log("Terjadi error :", error);
+
+    });
+
+</script>
+</body>
+</html>
